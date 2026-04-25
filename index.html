@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060E08" />
+  <meta name="description" content="Trust 2 Win — La communauté des parieurs sérieux" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="T2W" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Trust 2 Win — T2W</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #060E08;
+      font-family: 'Barlow Condensed', 'Barlow', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+    #root { max-width: 430px; margin: 0 auto; min-height: 100vh; }
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React via CDN - no build needed! -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel" data-presets="react">
+    const { useState, useRef } = React;
+
+    const C = {
+      bg:"#060E08", surface:"#0B0F18", card:"#0D1A0F",
+      border:"#162418", borderHi:"#1E3322",
+      gold:"#22C55E", goldDim:"#15803D",
+      green:"#22C55E", red:"#EF4444", blue:"#60A5FA",
+      purple:"#A78BFA", pink:"#F472B6",
+      muted:"#1A3020", sub:"#2D5038", text:"#7AAA88", white:"#E0F4E8",
+    };
+
+    function Av({ initials, color, size=38 }) {
+      return <div style={{ width:size, height:size, borderRadius:"50%", flexShrink:0, background:`radial-gradient(circle at 35% 35%,${color}CC,${color}33)`, border:`1.5px solid ${color}44`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:size*0.3, fontWeight:800, color:"#fff" }}>{initials}</div>;
+    }
+
+    function LoadingScreen() {
+      return (
+        <div style={{ position:"fixed", inset:0, background:C.bg, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center" }}>
+          <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+          <div style={{ position:"relative", marginBottom:28 }}>
+            <div style={{ width:80, height:80, borderRadius:"50%", border:`3px solid ${C.gold}22`, borderTop:`3px solid ${C.gold}`, animation:"spin 0.9s linear infinite" }} />
+            <div style={{ position:"absolute", inset:0, display:"flex", alignItems:"center", justifyContent:"center", fontSize:20, fontWeight:800 }}>
+              <span style={{ color:C.gold }}>T</span><span style={{ color:C.white }}>2</span><span style={{ color:C.gold }}>W</span>
+            </div>
+          </div>
+          <div style={{ fontSize:13, color:C.sub, fontWeight:600, letterSpacing:2 }}>CHARGEMENT...</div>
+        </div>
+      );
+    }
+
+    function SplashScreen({ onLogin, onRegister }) {
+      return (
+        <div style={{ minHeight:"100vh", display:"flex", flexDirection:"column", padding:"60px 28px 40px", background:C.bg }}>
+          <div style={{ flex:1, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", textAlign:"center" }}>
+            <div style={{ marginBottom:32 }}>
+              <div style={{ fontSize:64, fontWeight:800, letterSpacing:"-3px", color:C.white, lineHeight:1 }}>
+                T<span style={{ color:C.gold }}>2</span>W
+              </div>
+              <div style={{ fontSize:12, color:C.sub, letterSpacing:4, fontWeight:600, marginTop:4 }}>TRUST 2 WIN</div>
+            </div>
+            <div style={{ fontSize:22, fontWeight:800, color:C.white, lineHeight:1.3, marginBottom:12, maxWidth:280 }}>
+              La communauté des <span style={{ color:C.gold }}>parieurs</span> sérieux
+            </div>
+            <div style={{ fontSize:14, color:C.sub, lineHeight:1.6, marginBottom:48, maxWidth:300 }}>
+              Accède aux meilleurs pronostics. Rejoins des salons VIP. Bâtis ta réputation.
+            </div>
+            <div style={{ display:"flex", gap:24, marginBottom:48 }}>
+              {[{v:"12K+",l:"Tipsters"},{v:"89%",l:"Satisfaction"},{v:"4.8★",l:"Note"}].map(s => (
+                <div key={s.l} style={{ textAlign:"center" }}>
+                  <div style={{ fontSize:22, fontWeight:800, color:C.gold }}>{s.v}</div>
+                  <div style={{ fontSize:10, color:C.sub, fontWeight:600 }}>{s.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <button onClick={onRegister} style={{ width:"100%", padding:"16px 0", background:`linear-gradient(135deg,${C.gold},${C.goldDim})`, border:"none", borderRadius:16, color:"#fff", fontSize:16, fontWeight:800, cursor:"pointer", marginBottom:12, fontFamily:"inherit" }}>
+            Créer un compte 🚀
+          </button>
+          <button onClick={onLogin} style={{ width:"100%", padding:"15px 0", background:"none", border:`1px solid ${C.border}`, borderRadius:16, color:C.text, fontSize:15, fontWeight:700, cursor:"pointer", fontFamily:"inherit" }}>
+            J'ai déjà un compte
+          </button>
+          <div style={{ display:"flex", alignItems:"center", gap:12, margin:"20px 0" }}>
+            <div style={{ flex:1, height:1, background:C.border }} />
+            <span style={{ fontSize:11, color:C.sub }}>ou continuer avec</span>
+            <div style={{ flex:1, height:1, background:C.border }} />
+          </div>
+          <div style={{ display:"flex", gap:10 }}>
+            {[{icon:"🍎",label:"Apple"},{icon:"🔵",label:"Google"}].map(s => (
+              <button key={s.label} onClick={onRegister} style={{ flex:1, padding:"13px 0", background:C.card, border:`1px solid ${C.border}`, borderRadius:13, color:C.text, fontSize:13, fontWeight:600, cursor:"pointer", fontFamily:"inherit", display:"flex", alignItems:"center", justifyContent:"center", gap:7 }}>
+                <span style={{ fontSize:16 }}>{s.icon}</span> {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function LoginScreen({ onBack, onSuccess }) {
+      const [email, setEmail] = useState("");
+      const [password, setPassword] = useState("");
+      const [loading, setLoading] = useState(false);
+
+      const handleLogin = () => {
+        if (!email || !password) return;
+        setLoading(true);
+        setTimeout(() => { setLoading(false); onSuccess(); }, 1500);
+      };
+
+      return (
+        <div style={{ minHeight:"100vh", padding:"0 24px 40px", display:"flex", flexDirection:"column", background:C.bg }}>
+          <div style={{ paddingTop:56, marginBottom:36 }}>
+            <button onClick={onBack} style={{ background:"none", border:"none", color:C.sub, fontSize:20, cursor:"pointer", padding:0, marginBottom:24, fontFamily:"inherit" }}>←</button>
+            <div style={{ fontSize:28, fontWeight:800, color:C.white, marginBottom:6 }}>Bon retour 👋</div>
+            <div style={{ fontSize:14, color:C.sub }}>Connecte-toi à ton compte T2W</div>
+          </div>
+          <div style={{ flex:1 }}>
+            {[{label:"EMAIL",type:"email",val:email,set:setEmail,placeholder:"ton@email.com",icon:"✉️"},
+              {label:"MOT DE PASSE",type:"password",val:password,set:setPassword,placeholder:"••••••••",icon:"🔒"}].map(f => (
+              <div key={f.label} style={{ marginBottom:14 }}>
+                <div style={{ fontSize:10, color:C.sub, fontWeight:700, letterSpacing:0.8, marginBottom:6 }}>{f.label}</div>
+                <div style={{ background:"#04090A", border:`1px solid ${C.border}`, borderRadius:13, padding:"0 14px", display:"flex", alignItems:"center", gap:10 }}>
+                  <span style={{ fontSize:16 }}>{f.icon}</span>
+                  <input type={f.type} value={f.val} onChange={e=>f.set(e.target.value)} placeholder={f.placeholder}
+                    style={{ flex:1, background:"none", border:"none", outline:"none", color:C.white, fontSize:14, padding:"13px 0", fontFamily:"inherit" }} />
+                </div>
+              </div>
+            ))}
+            <button style={{ background:"none", border:"none", color:C.gold, fontSize:13, cursor:"pointer", fontFamily:"inherit", fontWeight:600, marginBottom:24 }}>
+              Mot de passe oublié ?
+            </button>
+          </div>
+          <button onClick={handleLogin} style={{ width:"100%", padding:"16px 0", background:loading?C.muted:`linear-gradient(135deg,${C.gold},${C.goldDim})`, border:"none", borderRadius:16, color:"#fff", fontSize:15, fontWeight:800, cursor:"pointer", fontFamily:"inherit" }}>
+            {loading ? "Connexion..." : "Se connecter"}
+          </button>
+        </div>
+      );
+    }
+
+    function MainApp({ onLogout }) {
+      const [tab, setTab] = useState("feed");
+      const [feedMode, setFeedMode] = useState("pourtoi");
+      const [likes, setLikes] = useState({});
+
+      const TIPSTERS = [
+        { id:1, name:"La Fourchette", avatar:"LF", color:"#22C55E", winRate:71, roi:"+29%", subscribers:12400, vipPrice:14.99, certified:true },
+        { id:2, name:"SureShot",      avatar:"SS", color:"#60A5FA", winRate:67, roi:"+21%", subscribers:6100,  vipPrice:9.99,  certified:false },
+        { id:3, name:"Value King",    avatar:"VK", color:"#A78BFA", winRate:63, roi:"+17%", subscribers:1240,  vipPrice:19.99, certified:false },
+      ];
+
+      const FEED = [
+        { id:1, tipsterId:1, sport:"⚽", match:"Marseille vs Lyon",   tip:"OM Victoire", odds:2.30, stake:"3U", time:"14min", likes:312, comments:54, status:"live" },
+        { id:2, tipsterId:2, sport:"🎾", match:"Sinner vs Alcaraz",   tip:"Sinner +3.5", odds:1.75, stake:"4U", time:"30min", likes:445, comments:72, status:"upcoming" },
+        { id:3, tipsterId:1, sport:"🏀", match:"Lakers vs Celtics",    tip:"Over 218.5",  odds:1.88, stake:"2U", time:"3h",   likes:198, comments:33, status:"win" },
+        { id:4, tipsterId:3, sport:"⚽", match:"Real Madrid vs Atlético", tip:"Draw HT", odds:3.10, stake:"1U", time:"5h",   likes:89,  comments:15, status:"upcoming" },
+      ];
+
+      const STATUS = {
+        live:     { label:"● LIVE",    bg:"#0A1A0A", fg:C.gold },
+        upcoming: { label:"◷ À VENIR", bg:"#0A1020", fg:C.sub },
+        win:      { label:"✓ GAGNÉ",   bg:"#052E16", fg:C.green },
+        loss:     { label:"✗ PERDU",   bg:"#2D0A0A", fg:C.red },
+      };
+
+      const toggleLike = id => setLikes(l => ({ ...l, [id]:!l[id] }));
+
+      return (
+        <div style={{ fontFamily:"'Barlow Condensed','Barlow',sans-serif", background:C.bg, minHeight:"100vh", color:C.text }}>
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap');
+            * { box-sizing:border-box; margin:0; padding:0; } button { font-family:inherit; } input { font-family:inherit; }
+            ::-webkit-scrollbar { width:0; }
+            .pr { transition:opacity 0.1s; cursor:pointer; } .pr:active { opacity:0.6; }
+            @keyframes fu { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+            .fu { animation:fu 0.28s ease both; }
+          `}</style>
+
+          {/* HEADER */}
+          <div style={{ position:"sticky", top:0, zIndex:20, background:`${C.bg}EE`, backdropFilter:"blur(14px)", borderBottom:`1px solid ${C.border}`, padding:"13px 16px" }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+              <div>
+                <div style={{ fontSize:26, fontWeight:800, letterSpacing:"-1px", color:C.white, lineHeight:1 }}>T<span style={{ color:C.gold }}>2</span>W</div>
+                <div style={{ fontSize:8, color:C.sub, letterSpacing:3, fontWeight:600 }}>TRUST 2 WIN</div>
+              </div>
+              <div style={{ display:"flex", gap:9, alignItems:"center" }}>
+                <button style={{ background:"none", border:"none", cursor:"pointer", padding:4, position:"relative" }}>
+                  <span style={{ fontSize:20 }}>🔔</span>
+                  <div style={{ position:"absolute", top:0, right:0, background:C.red, borderRadius:"50%", width:16, height:16, display:"flex", alignItems:"center", justifyContent:"center", fontSize:9, color:"#fff", fontWeight:800, border:`2px solid ${C.bg}` }}>3</div>
+                </button>
+                <button style={{ background:"none", border:"none", cursor:"pointer", padding:4 }}>
+                  <span style={{ fontSize:20 }}>🏆</span>
+                </button>
+                <button onClick={() => setTab("sponsors")} style={{ background:`${C.gold}18`, border:`1px solid ${C.gold}44`, borderRadius:10, padding:"5px 10px", cursor:"pointer", display:"flex", flexDirection:"column", alignItems:"center", gap:1 }}>
+                  <span style={{ fontSize:16 }}>📢</span>
+                  <div style={{ fontSize:7, color:C.gold, fontWeight:800, letterSpacing:0.5 }}>SPONSORS</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* CONTENT */}
+          <div style={{ padding:"13px 12px 100px", overflowY:"auto", maxHeight:"calc(100vh - 72px)" }}>
+
+            {/* FEED */}
+            {tab==="feed" && (
+              <div className="fu">
+                <div style={{ display:"flex", gap:0, background:C.card, borderRadius:12, padding:4, marginBottom:16 }}>
+                  {[{k:"pourtoi",l:"✨ Pour toi"},{k:"abonnements",l:"👥 Abonnements"}].map(({k,l}) => (
+                    <button key={k} onClick={()=>setFeedMode(k)} style={{ flex:1, padding:"9px 0", border:"none", borderRadius:9, background:feedMode===k?`linear-gradient(135deg,${C.gold},${C.goldDim})`:"transparent", color:feedMode===k?"#fff":C.sub, fontSize:13, fontWeight:700, cursor:"pointer", fontFamily:"inherit", transition:"all 0.2s" }}>{l}</button>
+                  ))}
+                </div>
+
+                <div style={{ background:`${C.gold}12`, border:`1px solid ${C.gold}2A`, borderRadius:11, padding:"8px 13px", marginBottom:13, display:"flex", alignItems:"center", gap:8 }}>
+                  <div style={{ width:7, height:7, borderRadius:"50%", background:C.gold }} />
+                  <span style={{ fontSize:12, color:C.gold, fontWeight:700 }}>4 PARIS EN LIVE</span>
+                </div>
+
+                {FEED.map((post, i) => {
+                  const tipster = TIPSTERS.find(t=>t.id===post.tipsterId);
+                  const s = STATUS[post.status]||STATUS.upcoming;
+                  return (
+                    <div key={post.id}>
+                      <div style={{ background:C.card, border:`1px solid ${C.border}`, borderRadius:16, marginBottom:12, overflow:"hidden" }}>
+                        <div style={{ padding:"13px 13px 11px" }}>
+                          <div style={{ display:"flex", alignItems:"center", gap:9, marginBottom:11 }}>
+                            <Av initials={tipster.avatar} color={tipster.color} size={35} />
+                            <div style={{ flex:1 }}>
+                              <div style={{ display:"flex", alignItems:"center", gap:5 }}>
+                                <span style={{ fontSize:13, fontWeight:700, color:C.white }}>{tipster.name}</span>
+                                {tipster.certified && <span style={{ fontSize:9, background:"#0a2a4a", border:`1px solid ${C.blue}44`, color:C.blue, padding:"1px 6px", borderRadius:10, fontWeight:700 }}>✦ T2W</span>}
+                              </div>
+                              <span style={{ fontSize:10, color:C.sub }}>{post.time}</span>
+                            </div>
+                            <span style={{ fontSize:9, fontWeight:800, color:s.fg, background:s.bg, padding:"3px 9px", borderRadius:20, border:`1px solid ${s.fg}33` }}>{s.label}</span>
+                          </div>
+                          <div style={{ background:"#060B14", border:`1px solid ${C.border}`, borderRadius:11, padding:"10px 12px", marginBottom:10 }}>
+                            <div style={{ fontSize:10, color:C.sub, marginBottom:4 }}>{post.sport} {post.match}</div>
+                            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+                              <div>
+                                <div style={{ fontSize:17, fontWeight:800, color:C.white }}>{post.tip}</div>
+                                <div style={{ fontSize:10, color:C.sub }}>Mise : {post.stake}</div>
+                              </div>
+                              <div style={{ fontSize:22, fontWeight:800, color:C.gold }}>@{post.odds}</div>
+                            </div>
+                          </div>
+                          <div style={{ display:"flex", gap:14, alignItems:"center" }}>
+                            <button onClick={()=>toggleLike(post.id)} style={{ background:"none", border:"none", cursor:"pointer", display:"flex", alignItems:"center", gap:4, padding:0 }}>
+                              <span style={{ fontSize:15 }}>{likes[post.id]?"❤️":"🤍"}</span>
+                              <span style={{ fontSize:11, color:likes[post.id]?"#f43f5e":C.sub, fontWeight:600 }}>{post.likes+(likes[post.id]?1:0)}</span>
+                            </button>
+                            <button style={{ background:"none", border:"none", cursor:"pointer", display:"flex", alignItems:"center", gap:4, padding:0 }}>
+                              <span style={{ fontSize:15 }}>💬</span>
+                              <span style={{ fontSize:11, color:C.sub, fontWeight:600 }}>{post.comments}</span>
+                            </button>
+                            <button style={{ marginLeft:"auto", background:`${C.blue}18`, border:`1px solid ${C.blue}33`, borderRadius:20, padding:"4px 11px", cursor:"pointer" }}>
+                              <span style={{ fontSize:10, color:C.blue, fontWeight:700 }}>📋 Copier</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      {i%2===1 && (
+                        <div style={{ background:C.card, border:`1px solid ${C.gold}44`, borderRadius:16, marginBottom:12, overflow:"hidden" }}>
+                          <div style={{ background:`linear-gradient(90deg,${C.goldDim}44,transparent)`, borderBottom:`1px solid ${C.goldDim}44`, padding:"7px 13px", display:"flex", alignItems:"center", gap:7 }}>
+                            <span style={{ fontSize:10 }}>🔐</span>
+                            <span style={{ fontSize:10, color:C.gold, fontWeight:700 }}>SALON VIP · EXCLUSIF</span>
+                          </div>
+                          <div style={{ padding:13 }}>
+                            <div style={{ display:"flex", alignItems:"center", gap:9, marginBottom:12 }}>
+                              <Av initials={TIPSTERS[i%3].avatar} color={TIPSTERS[i%3].color} size={35} />
+                              <div>
+                                <div style={{ fontSize:13, fontWeight:700, color:C.white }}>{TIPSTERS[i%3].name}</div>
+                                <div style={{ fontSize:10, color:C.sub }}>vient de poster dans son salon VIP</div>
+                              </div>
+                            </div>
+                            <div style={{ display:"flex", gap:8 }}>
+                              <button style={{ flex:1, padding:"10px 0", background:C.surface, border:`1px solid ${C.blue}44`, borderRadius:11, color:C.blue, fontSize:12, fontWeight:700, cursor:"pointer" }}>🃏 1.99€</button>
+                              <button style={{ flex:2, padding:"10px 0", background:`linear-gradient(135deg,${C.gold},${C.goldDim})`, border:"none", borderRadius:11, color:"#fff", fontSize:12, fontWeight:800, cursor:"pointer" }}>👑 VIP {TIPSTERS[i%3].vipPrice}€/mois</button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* VIP */}
+            {tab==="vip" && (
+              <div className="fu">
+                <div style={{ fontSize:10, color:C.gold, fontWeight:700, letterSpacing:1.5, marginBottom:12 }}>👑 SALONS VIP</div>
+                {TIPSTERS.map(t => (
+                  <div key={t.id} style={{ background:C.card, border:`1px solid ${C.border}`, borderRadius:16, padding:"14px", marginBottom:12 }}>
+                    <div style={{ display:"flex", gap:11, alignItems:"center", marginBottom:12 }}>
+                      <Av initials={t.avatar} color={t.color} size={44} />
+                      <div style={{ flex:1 }}>
+                        <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+                          <span style={{ fontSize:15, fontWeight:800, color:C.white }}>{t.name}</span>
+                          {t.certified && <span style={{ fontSize:9, background:"#0a2a4a", border:`1px solid ${C.blue}44`, color:C.blue, padding:"1px 6px", borderRadius:10, fontWeight:700 }}>✦ T2W</span>}
+                        </div>
+                        <div style={{ fontSize:10, color:C.sub }}>{t.subscribers.toLocaleString()} membres</div>
+                      </div>
+                    </div>
+                    <div style={{ display:"flex", gap:7, marginBottom:12 }}>
+                      {[{l:"WIN",v:`${t.winRate}%`,c:C.green},{l:"ROI",v:t.roi,c:C.gold},{l:"MEMBRES",v:`${(t.subscribers/1000).toFixed(1)}K`,c:C.blue}].map(s => (
+                        <div key={s.l} style={{ flex:1, background:"#060B14", borderRadius:9, padding:"7px 5px", textAlign:"center", border:`1px solid ${C.border}` }}>
+                          <div style={{ fontSize:14, fontWeight:800, color:s.c }}>{s.v}</div>
+                          <div style={{ fontSize:8, color:C.sub }}>{s.l}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <button style={{ width:"100%", padding:"11px 0", background:`linear-gradient(135deg,${C.gold},${C.goldDim})`, border:"none", borderRadius:11, color:"#fff", fontSize:13, fontWeight:800, cursor:"pointer" }}>
+                      👑 Rejoindre VIP — {t.vipPrice}€/mois
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* CLASSEMENT */}
+            {tab==="classement" && (
+              <div className="fu">
+                <div style={{ fontSize:10, color:C.sub, fontWeight:700, letterSpacing:1.5, marginBottom:13 }}>🏆 TOP TIPSTERS</div>
+                {TIPSTERS.map((t, i) => (
+                  <div key={t.id} style={{ background:i===0?`linear-gradient(135deg,${C.gold}22,${C.card})`:C.card, border:`1px solid ${i===0?C.gold+"44":C.border}`, borderRadius:15, padding:"13px 15px", marginBottom:10, display:"flex", alignItems:"center", gap:11 }}>
+                    <div style={{ fontSize:i<3?20:16, fontWeight:800, color:i===0?C.gold:i===1?"#94a3b8":i===2?"#cd7f32":C.sub, width:24, textAlign:"center" }}>{["🥇","🥈","🥉"][i]||`#${i+1}`}</div>
+                    <Av initials={t.avatar} color={t.color} size={40} />
+                    <div style={{ flex:1 }}>
+                      <div style={{ fontSize:14, fontWeight:800, color:C.white }}>{t.name}</div>
+                      <div style={{ fontSize:10, color:C.sub }}>Win {t.winRate}% · ROI {t.roi}</div>
+                    </div>
+                    <div style={{ textAlign:"right" }}>
+                      <div style={{ fontSize:16, fontWeight:800, color:i===0?C.gold:C.white }}>{(4820-i*800).toLocaleString()}</div>
+                      <div style={{ fontSize:9, color:C.sub }}>pts</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* SPONSORS */}
+            {tab==="sponsors" && (
+              <div className="fu">
+                <div style={{ fontSize:10, color:C.gold, fontWeight:700, letterSpacing:1.5, marginBottom:12 }}>⭐ PARTENAIRES PREMIUM</div>
+                {[{name:"Betclic",desc:"Jusqu'à 200€ offerts sur votre 1er dépôt",color:"#22C55E",emoji:"🎰"},{name:"Winamax",desc:"Le meilleur site de paris sportifs",color:"#F59E0B",emoji:"🃏"}].map(s => (
+                  <div key={s.name} style={{ background:C.card, border:`1px solid ${s.color}44`, borderRadius:16, padding:16, marginBottom:12, position:"relative" }}>
+                    <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:10 }}>
+                      <div style={{ width:48, height:48, borderRadius:12, background:`${s.color}22`, display:"flex", alignItems:"center", justifyContent:"center", fontSize:22 }}>{s.emoji}</div>
+                      <div>
+                        <div style={{ fontSize:16, fontWeight:800, color:C.white }}>{s.name}</div>
+                        <span style={{ fontSize:9, background:`${s.color}22`, color:s.color, padding:"2px 7px", borderRadius:10, fontWeight:700 }}>⭐ Premium</span>
+                      </div>
+                    </div>
+                    <div style={{ fontSize:12, color:C.sub, marginBottom:12 }}>{s.desc}</div>
+                    <button style={{ width:"100%", padding:"11px 0", background:`linear-gradient(135deg,${s.color},${s.color}88)`, border:"none", borderRadius:11, color:"#000", fontSize:13, fontWeight:800, cursor:"pointer" }}>Découvrir l'offre →</button>
+                    <div style={{ position:"absolute", top:8, left:8, background:C.sub, borderRadius:5, fontSize:7, color:"#fff", padding:"2px 5px", fontWeight:700 }}>PUB</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* PROFIL */}
+            {tab==="profil" && (
+              <div className="fu">
+                <div style={{ background:`${C.gold}14`, border:`1px solid ${C.gold}33`, borderRadius:18, padding:17, marginBottom:14 }}>
+                  <div style={{ display:"flex", gap:12, alignItems:"center", marginBottom:14 }}>
+                    <Av initials="MO" color={C.gold} size={52} />
+                    <div style={{ flex:1 }}>
+                      <div style={{ fontSize:18, fontWeight:800, color:C.white }}>Mon Profil</div>
+                      <div style={{ fontSize:11, color:C.sub }}>@monhandle</div>
+                      <div style={{ display:"flex", gap:5, marginTop:5, flexWrap:"wrap" }}>
+                        {[{l:"🏆 TOP 12%",c:C.gold},{l:"🎯 Sniper",c:C.green},{l:"🪪 Vérifié",c:C.blue}].map(b => (
+                          <span key={b.l} style={{ fontSize:9, color:b.c, background:`${b.c}18`, border:`1px solid ${b.c}33`, padding:"2px 7px", borderRadius:20, fontWeight:700 }}>{b.l}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <div style={{ textAlign:"center" }}>
+                      <div style={{ fontSize:24, fontWeight:800, color:C.gold }}>Niv.4</div>
+                      <div style={{ fontSize:9, color:C.sub }}>EXPERT</div>
+                    </div>
+                  </div>
+                  <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:8 }}>
+                    {[{l:"Paris postés",v:"68",c:C.white},{l:"Win Rate",v:"69%",c:C.green},{l:"ROI Total",v:"+24%",c:C.gold},{l:"Membres VIP",v:"142",c:C.blue}].map(s => (
+                      <div key={s.l} style={{ background:`${C.bg}BB`, borderRadius:11, padding:"10px 12px", border:`1px solid ${C.border}` }}>
+                        <div style={{ fontSize:21, fontWeight:800, color:s.c }}>{s.v}</div>
+                        <div style={{ fontSize:11, color:C.text, fontWeight:600 }}>{s.l}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <button onClick={onLogout} style={{ width:"100%", padding:"13px 16px", background:C.card, border:`1px solid ${C.border}`, borderRadius:14, color:C.text, fontSize:13, fontWeight:700, cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"space-between", fontFamily:"inherit" }}>
+                  <div style={{ display:"flex", alignItems:"center", gap:10 }}><span style={{ fontSize:18 }}>🚪</span><span>Se déconnecter</span></div>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* BOTTOM NAV */}
+          <div style={{ position:"fixed", bottom:0, left:"50%", transform:"translateX(-50%)", width:"100%", maxWidth:430, background:`${C.bg}F4`, backdropFilter:"blur(18px)", borderTop:`1px solid ${C.border}`, padding:"9px 20px 26px", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+            {[{icon:"🏠",label:"Fil",t:"feed"},{icon:"🔍",label:"Explorer",t:"explorer"},{special:true},{icon:"👑",label:"VIP",t:"vip"},{icon:"📊",label:"Profil",t:"profil"}].map((item,i) => {
+              if (item.special) return (
+                <button key="post" style={{ width:48, height:48, borderRadius:"50%", background:`linear-gradient(135deg,${C.gold},${C.goldDim})`, border:"none", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, color:"#fff", fontWeight:900, boxShadow:`0 0 22px ${C.gold}44` }}>+</button>
+              );
+              const active = tab===item.t;
+              return (
+                <button key={i} onClick={()=>item.t&&setTab(item.t)} style={{ background:"none", border:"none", cursor:"pointer", display:"flex", flexDirection:"column", alignItems:"center", gap:3, color:active?C.gold:C.sub }}>
+                  <span style={{ fontSize:19 }}>{item.icon}</span>
+                  <span style={{ fontSize:9, fontWeight:700 }}>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [authDone, setAuthDone] = useState(() => {
+        try { return window.__t2w_logged_in === true; } catch(e) { return false; }
+      });
+      const [screen, setScreen] = useState("splash");
+      const [loading, setLoading] = useState(true);
+
+      const login = () => {
+        try { window.__t2w_logged_in = true; } catch(e) {}
+        setAuthDone(true);
+      };
+
+      const logout = () => {
+        try { window.__t2w_logged_in = false; } catch(e) {}
+        setAuthDone(false);
+        setScreen("splash");
+      };
+
+      if (loading) {
+        setTimeout(() => setLoading(false), 2000);
+        return <LoadingScreen />;
+      }
+
+      if (!authDone) return (
+        <div style={{ fontFamily:"'Barlow Condensed','Barlow',sans-serif", background:C.bg, minHeight:"100vh" }}>
+          <style>{`@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap');*{box-sizing:border-box;margin:0;padding:0}button,input{font-family:inherit}::-webkit-scrollbar{width:0}`}</style>
+          {screen==="splash" && <SplashScreen onLogin={()=>setScreen("login")} onRegister={login} />}
+          {screen==="login"  && <LoginScreen onBack={()=>setScreen("splash")} onSuccess={login} />}
+        </div>
+      );
+
+      return <MainApp onLogout={logout} />;
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

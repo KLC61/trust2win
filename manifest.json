@@ -1,0 +1,11 @@
+{
+  "short_name": "T2W",
+  "name": "Trust 2 Win",
+  "description": "La communauté des parieurs sérieux",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#060E08",
+  "background_color": "#060E08",
+  "lang": "fr"
+}
